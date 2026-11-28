@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c3156">
+    <meta name="description" content="Git 克隆小助手：输入公开 GitHub 仓库地址，快速检查文档、依赖、启动方式、路径可移植性和敏感信息风险。">
+    <title>Git 克隆小助手 · 仓库接入体检</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230c3156'/%3E%3Cpath d='M18 43V20h16c8 0 12 4 12 10 0 5-3 8-8 9l9 11h-9l-8-10v-6h4c3 0 5-1 5-4 0-2-2-3-5-3h-8v23z' fill='%23f1f6fb'/%3E%3C/svg%3E">
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Git 克隆小助手首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" role="img">
+            <path d="M9 28V8h10.5c5.8 0 9 3 9 7.8 0 3.8-2.1 6.2-5.6 7.1L29 28h-6.6l-5.2-7v-4h3.3c2.6 0 3.8-1 3.8-2.9 0-1.8-1.4-2.7-3.8-2.7h-5V28z"></path>
+          </svg>
+        </span>
+        <span>
+          <b>Git 克隆小助手</b>
+          <small>CLONE READINESS CHECK</small>
+        </span>
+      </a>
+      <div class="topbar-meta">
+        <span class="mode-chip" id="mode-chip">
+          <i></i>
+          <span>正在连接服务</span>
+        </span>
+        <a href="https://github.com" target="_blank" rel="noreferrer">GitHub 公开仓库</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>01</span> BEFORE YOU CLONE</p>
+          <h1>在接手之前，<br><em>先给仓库做个体检。</em></h1>
+          <p class="hero-lead">
+            README、依赖、启动脚本、Windows 适配、路径和密钥，一次看清再接手。
+          </p>
+
+          <form class="repo-form" id="repo-form" novalidate>
+            <label for="repo-url">粘贴公开 GitHub 仓库地址</label>
+            <div class="input-shell">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.6 13.4a4.5 4.5 0 0 0 6.4 0l2.3-2.3a4.5 4.5 0 0 0-6.4-6.4L11.7 6"></path>
+                <path d="M13.4 10.6a4.5 4.5 0 0 0-6.4 0l-2.3 2.3a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1"></path>
+              </svg>
+              <input
+                id="repo-url"
+                name="repo-url"
+                type="url"
+                inputmode="url"
+                autocomplete="url"
+                spellcheck="false"
+                placeholder="https://github.com/owner/repository"
+                aria-describedby="repo-hint"
+                required
+              >
+              <button class="primary-button" type="submit" id="submit-button">
+                <span>开始体检</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 10h11M11 5l5 5-5 5"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="form-footer">
+              <span id="repo-hint">只读访问 · 无需登录 · 不保存仓库内容</span>
+              <div class="examples" aria-label="示例仓库">
+                <button type="button" data-example="https://github.com/pallets/flask">试试 Flask</button>
+                <button type="button" data-example="https://github.com/expressjs/express">Express</button>
+              </div>
+            </div>
+            <p class="form-error" id="form-error" role="alert"></p>
+          </form>
+
+          <div class="recent-wrap" id="recent-wrap" hidden>
+            <span>最近检查</span>
+            <div class="recent-list" id="recent-list"></div>
+          </div>
+        </div>
+
+        <aside class="preview" aria-label="报告示意图">
+          <div class="preview-back"></div>
+          <div class="preview-card">
+            <div class="preview-head">
+              <span class="preview-kicker">READINESS REPORT</span>
+              <span class="preview-dot"></span>
+            </div>
+            <div class="preview-repo">
+              <span class="repo-glyph">⌘</span>
+              <div>
+                <b>acme / starter-kit</b>
+                <small>main · 2b94fca</small>
+              </div>
+            </div>
+            <div class="preview-score">
+              <strong>86</strong>
+              <span>/ 100</span>
+              <em>接入顺畅</em>
+            </div>
+            <div class="preview-bars" aria-hidden="true">
+              <i class="bar-one"></i>
+              <i class="bar-two"></i>
+              <i class="bar-three"></i>
+              <i class="bar-four"></i>
+            </div>
+            <div class="preview-note">
+              <span class="signal"></span>
+              <span>3 项风险需要确认</span>
+              <b>查看</b>
+            </div>
+          </div>
+          <div class="floating-tag">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"></path></svg>
+            <span>带 commit 归档</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="loading-panel" id="loading-panel" aria-live="polite" hidden>
+        <div class="scanner-orbit" aria-hidden="true">
+          <span></span>
+          <i></i>
+        </div>
+        <div class="loading-copy">
+          <p class="eyebrow"><span>SCANNING</span> 正在读取仓库</p>
+          <h2 id="loading-title">解析默认分支与最新提交</h2>
+          <p id="loading-detail">只分析文本文件，不会执行仓库里的任何代码。</p>
+        </div>
+        <div class="loading-track"><i id="loading-progress"></i></div>
+        <ol class="loading-steps" id="loading-steps">
+          <li class="active">读取仓库信息</li>
+          <li>检查接入要素</li>
+          <li>整理风险报告</li>
+        </ol>
+      </section>
+
+      <section class="error-panel" id="error-panel" hidden>
+        <div class="error-icon">!</div>
+        <div>
+          <h2>这次没有检查成功</h2>
+          <p id="error-message"></p>
+          <button type="button" class="text-button" id="retry-button">重新检查</button>
+        </div>
+      </section>
+
+      <section class="report" id="report" hidden>
+        <header class="report-header">
+          <div class="repo-identity">
+            <img id="repo-avatar" alt="" width="48" height="48">
+            <div>
+              <div class="repo-title-line">
+                <h2 id="repo-name"></h2>
+                <span class="commit-chip" id="commit-chip"></span>
+              </div>
+              <p id="repo-description"></p>
+              <div class="repo-facts">
+                <span id="repo-language"></span>
+                <span id="repo-stars"></span>
+                <span id="repo-license"></span>
+                <a id="repo-link" target="_blank" rel="noreferrer">打开 GitHub <span>↗</span></a>
+              </div>
+            </div>
+          </div>
+          <div class="report-actions">
+            <span class="report-date" id="report-date"></span>
+            <button type="button" class="icon-button" id="download-button" title="下载 JSON 报告">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 4-4m-4 4L6 8M4 15v2h12v-2"></path></svg>
+              下载
+            </button>
+            <button type="button" class="icon-button" id="print-button" title="打印报告">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 7V3h8v4M6 14H4V8h12v6h-2M6 12h8v5H6z"></path></svg>
+              打印
+            </button>
+          </div>
+        </header>
+
+        <div class="summary-grid">
+          <article class="score-card">
+            <div class="score-copy">
+              <p>接入就绪度</p>
+              <div class="score-number">
+                <strong id="score-value">0</strong>
+                <span>/ 100</span>
+              </div>
+              <h3 id="score-verdict"></h3>
+              <p id="score-detail"></p>
+            </div>
+            <div class="score-ring" id="score-ring" aria-hidden="true">
+              <svg viewBox="0 0 140 140">
+                <circle class="ring-track" cx="70" cy="70" r="56"></circle>
+                <circle class="ring-value" id="ring-value" cx="70" cy="70" r="56"></circle>
+              </svg>
+              <span>FIT</span>
+            </div>
+            <div class="score-caption">
+              <span>静态检查，不执行仓库代码</span>
+              <span id="cache-note"></span>
+            </div>
+          </article>
+
+          <article class="snapshot-card">
+            <div class="section-heading">
+              <div>
+                <p class="mini-label">RISK SNAPSHOT</p>
+                <h3>风险分布</h3>
+              </div>
+              <span class="section-count" id="risk-total-label">0 项</span>
+            </div>
+            <div class="risk-tally" id="risk-tally"></div>
+            <div class="snapshot-foot">
+              <span class="mini-label">最近一次提交</span>
+              <code id="snapshot-commit"></code>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel categories-panel">
+          <div class="section-heading">
+            <div>
+              <p class="mini-label">SIX CHECKS</p>
+              <h3>接入能力拆解</h3>
+            </div>
+            <span class="section-note">按固定权重计算，可解释、可复现</span>
+          </div>
+          <div class="category-grid" id="category-grid"></div>
+        </article>
+
+        <section class="content-grid">
+          <article class="panel element-panel">
+            <div class="section-heading">
+              <div>
+                <p class="mini-label">ONBOARDING ASSETS</p>
+                <h3>接入要素</h3>
+              </div>
+              <span class="section-count">自动识别</span>
+            </div>
+            <div class="element-grid" id="element-grid"></div>
+          </article>
+
+          <aside class="panel advice-panel">
+            <div class="section-heading">
+              <div>
+                <p class="mini-label">NEXT ACTIONS</p>
+                <h3>接入建议</h3>
+              </div>
+              <span class="ai-status" id="ai-status">规则模式</span>
+            </div>
+            <ol class="recommendation-list" id="recommendation-list"></ol>
+
+            <div class="ai-review">
+              <div class="ai-review-head">
+                <span class="ai-spark">✦</span>
+                <div>
+                  <b>AI 接入备注</b>
+                  <small>可选的第二意见，不替代扫描证据</small>
+                </div>
+              </div>
+              <div class="ai-content" id="ai-content">
+                配置服务端 API Key 后，可结合本次扫描结果生成更连贯的接入判断与执行顺序。
+              </div>
+              <button type="button" class="secondary-button" id="ai-button">生成 AI 建议</button>
+            </div>
+          </aside>
+        </section>
+
+        <article class="panel risk-panel">
+          <div class="section-heading risk-heading">
+            <div>
+              <p class="mini-label">ISSUE INVENTORY</p>
+              <h3>主要风险清单</h3>
+            </div>
+            <div class="risk-filters" id="risk-filters" aria-label="按严重程度筛选风险">
+              <button type="button" class="active" data-filter="all">全部</button>
+              <button type="button" data-filter="critical">严重</button>
+              <button type="button" data-filter="high">高</button>
+              <button type="button" data-filter="medium">中</button>
+              <button type="button" data-filter="low">低</button>
+            </div>
+          </div>
+          <div class="risk-list" id="risk-list"></div>
+        </article>
+
+        <article class="panel coverage-panel">
+          <div class="coverage-intro">
+            <div>
+              <p class="mini-label">SCAN COVERAGE</p>
+              <h3>报告边界</h3>
+            </div>
+            <p>
+              这是一次只读的静态检查。它能发现明显的接入阻塞项，但不能证明项目一定能运行。
+            </p>
+          </div>
+          <div class="coverage-metrics" id="coverage-metrics"></div>
+          <div class="coverage-warnings" id="coverage-warnings"></div>
+          <details class="method-details">
+            <summary>评分与更新机制</summary>
+            <div class="method-copy">
+              <p>资料 25 分、依赖 20 分、启动 20 分、Windows 适配 10 分、路径 15 分、密钥卫生 20 分。</p>
+              <p>
+                报告绑定扫描时的 commit。再次检查会先读取默认分支最新 commit：未变化时直接复用缓存，
+                发生变化时只重新下载 blob SHA 不同的文件，避免重复拉取整仓库。
+              </p>
+            </div>
+          </details>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <span class="footer-mark">RF</span>
+        <span>Git 克隆小助手 · 先理解，再接入</span>
+      </div>
+      <span>GitHub API · Static analysis · <span id="footer-version">v1.0.0</span></span>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
