@@ -34,6 +34,7 @@ class Settings:
     openai_base_url: str = os.getenv(
         "OPENAI_BASE_URL", "https://api.openai.com/v1"
     ).strip()
+    host: str = os.getenv("HOST", "127.0.0.1").strip()
     port: int = int(os.getenv("PORT", "3000"))
     static_dir: Path = PROJECT_ROOT / "app" / "static"
 

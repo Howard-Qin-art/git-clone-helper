@@ -50,14 +50,14 @@ class GitHubService:
         headers = {
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "RepoFit-Scanner/1.0",
+            "User-Agent": "GitCloneHelper-Scanner/1.0",
         }
         if self.token:
             headers["Authorization"] = f"Bearer {self.token}"
         return headers
 
     def _raw_headers(self) -> dict[str, str]:
-        headers = {"User-Agent": "RepoFit-Scanner/1.0"}
+        headers = {"User-Agent": "GitCloneHelper-Scanner/1.0"}
         if self.token:
             headers["Authorization"] = f"Bearer {self.token}"
         return headers

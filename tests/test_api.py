@@ -35,7 +35,7 @@ def test_index_page_is_served() -> None:
     with TestClient(app) as client:
         response = client.get("/")
         assert response.status_code == 200
-        assert "RepoFit" in response.text
+        assert "Git 克隆小助手" in response.text
         assert "开始体检" in response.text
 
 
