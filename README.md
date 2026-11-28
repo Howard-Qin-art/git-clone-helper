@@ -248,5 +248,3 @@ node --check app/static/app.js
 ## 许可证
 
 本项目使用 [MIT License](LICENSE)。
-
-开发与验证过程记录见 [AI_USAGE.md](AI_USAGE.md)。
